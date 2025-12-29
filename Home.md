@@ -5,44 +5,79 @@ As if that wasn't enough the playlists on this site have a strict length require
 Every playlist must be **under 80 minutes**! 
 Why? 
 Because that is the length of a [MiniDisc](https://www.minidisc.wiki/) or CD-R.
-Yes, some people still use phyical recording media and we want something to record onto them!
+Yes, some people still use physical recording media and we want something to record onto them!
 
 The other unique thing about Mixdiscs is it all runs off the GitHub repo. 
 There is no database or backend, all the data is in the repo and updated via GitHub actions.
 So if you want your own copy, fork away!
+ 
+## Contributing a Playlist
 
-## Getting Started
+You can contribute playlists in two ways: **manual playlists** or **remote playlists**.
+First Fork the repo and then choose one of the methods below.
 
-**New here?** Follow these steps:
+### Quick Start: Using the CLI Generator
 
-1. **Fork** [the repository](https://github.com/tomncooper/mixdiscs)
-2. **Create** `mixdiscs/YourUsername/my_playlist_title.yaml`
-3. **Add** your tracks or point to a playlist on a music service like Spotify (see formats below) 
-4. **Submit** a pull request
+The easiest way to create a playlist is using the interactive CLI tool, you will need python and the [uv](https://docs.astral.sh/uv/) tool installed:
 
-The CI will validate your playlist automatically and update the Mixdisc site!
+```bash
+# Install dependencies
+uv sync
 
-## Quick Format Reference
+# Run the playlist generator
+uv run create-playlist
+```
 
-### Option A: Manual Playlist
+The CLI will guide you through:
+1. **User Type**: New or existing user
+2. **Username**: 
+   - Existing: Search/select from existing users
+   - New: Enter a new username
+3. **Playlist Type**: Manual (list tracks) or Remote (Spotify URL)
+4. **Details**: Title, description, genre
+5. **Generation**: Creates the YAML file in the correct location
+
+### Manual Method
+
+If you prefer to create files manually:
+
+#### Option 1: Manual Playlist
+
+1. Create a folder with your username in the `mixdiscs/` directory: `mixdiscs/YourUsername/`
+2. Create a YAML file for your playlist: `mixdiscs/YourUsername/Your Playlist Title.yaml`
+3. Follow this structure:
 ```yaml
 user: YourUsername
-title: My Playlist
-description: A short description
+title: Your Playlist Title
+description: A description of your playlist
 genre: rock
 playlist:
-  - Pink Floyd - Comfortably Numb
-  - The Beatles - Come Together
+  - Artist Name - Song Title
+  - Another Artist - Another Song
 ```
 
-### Option B: Remote Playlist (Spotify)
+#### Option 2: Remote Playlist
+
+Instead of listing tracks manually, you can link to an existing Spotify playlist:
+
+1. Create a folder with your username in the `mixdiscs/` directory: `mixdiscs/YourUsername/`
+2. Create a YAML file for your playlist: `mixdiscs/YourUsername/Your Playlist Title.yaml`
+3. Follow this structure:
 ```yaml
 user: YourUsername
-title: My Playlist
-description: A short description
-genre: rock
-remote_playlist: https://open.spotify.com/playlist/PLAYLIST_ID
+title: Your Playlist Title
+description: A description of your playlist
+genre: electronic
+remote_playlist: https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M
 ```
+
+### Submitting Your Playlist
+
+Once your playlist file is ready:
+
+1. Commit your changes to your forked repository.
+2. Open a Pull Request to the main Mixdiscs repository.
+3. The CI will validate your playlist and provide feedback.
 
 ## Need Help?
 
